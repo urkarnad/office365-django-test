@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Office 365 Login Test</title>
+</head>
+<body>
+    {% if user.is_authenticated %}
+        <h1>Привіт, {{ user.get_full_name }}!</h1>
+        <p>Email: {{ user.email }}</p>
+            <a href="/logout/">Вийти</a>
+    {% else %}
+        <a href="{% url 'social:begin' 'azuread-tenant-oauth2' %}">Увійти через Office 365</a>
+    {% endif %}
+</body>
+</html>
